@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="Pointmap-Conditioned Diffusion for Consistent Novel View Synthesis.">
+  <meta name="keywords" content="Diffusion, Novel View Synthesis">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Pointmap-Conditioned Diffusion</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./packages/definitive-image-comparison-slider-master/src/dics.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./packages/definitive-image-comparison-slider-master/src/dics.js"></script>
+
+  <!--MathJax-->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', domReady);
+
+    function domReady() {
+
+      var b = document.querySelectorAll('.b-dics');
+      b.forEach(element =>
+        new Dics({
+          container: element,
+          textPosition: 'top'
+        })
+      );
+    } 
+  </script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">Pointmap-Conditioned Diffusion for Consistent Novel View Synthesis</h1>
+          <h2 class="subtitle is-3" style="margin-top:1rem">WACV 2026</h2>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=epUgvTAAAAAJ">Thang-Anh-Quan Nguyen</a><sup>1,2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=S3zYmOYAAAAJ">Nathan Piasco</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=bRgp2lUAAAAJ">Luis Roldão</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=0jLPiLYAAAAJ">Moussab Bennehar</a><sup>1</sup>,
+            </span>
+            <br>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=fjUPMcYAAAAJ">Dzmitry Tsishkou</a><sup>1</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=N0YTGr8AAAAJ">Laurent Caraffa</a><sup>3</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=iOzz0lcAAAAJ">Jean-Philippe Tarel</a><sup>2</sup>,
+            </span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=Acsb3SkAAAAJ">Roland Brémond</a><sup>2</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Noah's Ark, Huawei Paris Research Center, France</span><br>
+            <span class="author-block"><sup>2</sup>COSYS, Gustave Eiffel University, France</span><br>
+            <span class="author-block"><sup>3</sup>LASTIG, IGN-ENSG, Gustave Eiffel University, France</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://openaccess.thecvf.com/content/WACV2026/html/Nguyen_Pointmap-Conditioned_Diffusion_for_Consistent_Novel_View_Synthesis_WACV_2026_paper.html"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- arXiv Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2501.02913"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="https://github.com/ntaquan0125/pointmap-conditioned-diffusion"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop is-centered has-text-centered">
+    <div class="hero-body">
+      <img src="./static/images/teaser.png"/>
+      <p>
+        PointmapDiff is a method that can perform extrapolated view synthesis in urban scenes. 
+        We present viewpoints generated at 45-degree angle to the right (first row) and at 1.5m position to the left (second row). 
+        Our approach significantly outperforms the baselines when rendering viewpoints beyond the original ego trajectory, whereas others struggle with severe artifacts.       
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          Synthesizing extrapolated views remains a difficult task, especially in urban driving scenes, where the only reliable sources of data are limited RGB captures and sparse LiDAR points. 
+          To address this problem, we present PointmapDiff, a novel framework for novel view synthesis that utilizes pre-trained 2D diffusion models. 
+          Our method leverages point maps (i.e. rasterized 3D scene coordinates) as a conditioning signal, capturing geometric and photometric priors from the reference images to guide the image generation process.
+          With our proposed reference attention blocks and ControlNet for point map features, the model generates accurate and consistent results across varying viewpoints while respecting geometric information. 
+          Experiments on real-life driving data demonstrate that PointmapDiff achieves high-quality generation with flexible control over point map conditioning signals (e.g. dense depth map or even sparse LiDAR points) and can be used to distill to 3D representations such as 3D Gaussian Splatting for improving view extrapolation.        
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop has-text-centered">
+    <h2 class="title is-3">Method</h2>
+    <div class="hero-body">
+      <img src="./static/images/architecture.png" width="80%"/>
+    </div>
+    <div class="container has-text-justified">
+      (left) Our PointmapDiffusion model is trained in the latent space of a fixed VAE with encoder $\mathcal{E}$ and decoder $\mathcal{D}$. 
+      Given a reference RGB image $I^{r}$ and the corresponding geometry $D^{r}$, we obtain a pair of pointmaps $\{X^{r,t}, X^{t,t}\}$ as the input. 
+      We predict the target image $I^{t}$ given the geometry signal from the target pointmap, and information comes from the reference U-Net. 
+      Particularly, two Pointmap ControlNets are employed to extract geometric feature correspondences and concatenate them with the intermediate SD feature maps. 
+      We freeze the original SD model and only train the Pointmap ControlNet and the reference attention module.
+      (right) We extract reference features using our reference U-Net. 
+      These augmented features are integrated into the target U-Net through a reference-guided cross-view attention mechanism, which is added throughout the target U-Net.
+  </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-widescreen has-text-centered">
+    <h2 class="title is-3">Results</h2>
+    <h3 class="title is-4">Extrapolation in street-view reconstruction</h3>
+    <p>PointmapDiff can enhance 3DGS rendering results on extrapolated viewpoints including (lateral shifting, rotating, flying up).</p><br>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">    
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_003_132_2m.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_003_132_2m.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_003_132_2m.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>          
+      </div>
+      <div class="column">
+        <div class="content">    
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_081_010_2m.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_081_010_2m.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_081_010_2m.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_146_010_2m.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_146_010_2m.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_146_010_2m.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_2_12059.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_2_12059.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_2_12059.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_6_3970.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_6_3970.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_6_3970.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/comparison/3dgs_9_742.png" alt="3DGS">
+            <img src="./static/images/comparison/diffusion_9_742.png" alt="PointmapDiff">
+            <img src="./static/images/comparison/enhanced_9_742.png" alt="3DGS+PointmapDiff">
+          </div>
+        </div>
+      </div>
+    </div>
+    <br><br>
+
+    <h3 class="title is-4">LiDAR-aligned Generation</h3>
+    <p>PointmapDiff can generate images that both respect reference appearance and LiDAR geometry.</p><br>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/lidar_align/baseline_033.png" alt="Baseline">
+            <img src="./static/images/lidar_align/ours_033.png" alt="PointmapDiff">
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">    
+          <div class="b-dics">
+            <img src="./static/images/lidar_align/baseline_107.png" alt="Baseline">
+            <img src="./static/images/lidar_align/ours_107.png" alt="PointmapDiff">
+          </div>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <div class="b-dics">
+            <img src="./static/images/lidar_align/baseline_789.png" alt="Baseline">
+            <img src="./static/images/lidar_align/ours_789.png" alt="PointmapDiff">
+          </div>
+        </div>
+      </div>
+    </div>
+    <br><br>
+
+    <h2 class="title is-3">Videos</h2>
+    <h3 class="title is-4">Flying upward</h3>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <video id="3dgs_w_depth" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/3dgs_w_depth.mp4"
+                    type="video/mp4">
+          </video>
+          3DGS
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="content">
+          <video id="ours_w_depth" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/ours_w_depth.mp4"
+                    type="video/mp4">
+          </video>
+          3DGS+PointmapDiff
+        </div>
+      </div>
+    </div>
+    <br><br>
+
+    <h3 class="title is-4">Lateral shift</h3>
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <video id="original" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/kitti_original.mp4" type="video/mp4">
+          </video>
+          Original trajectory
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="content">
+          <video id="3dgs" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/kitti_3dgs.mp4" type="video/mp4">
+          </video>
+          3DGS
+        </div>
+      </div>
+      
+      <div class="column">
+        <div class="content">
+          <video id="ours" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/kitti_ours.mp4" type="video/mp4">
+          </video>
+          3DGS+PointmapDiff
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <video id="original" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_3dgs_2m.mp4" type="video/mp4">
+          </video>
+          3DGS
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="content">
+          <video id="3dgs" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_freevs_2m.mp4" type="video/mp4">
+          </video>
+          FreeVS
+        </div>
+      </div>
+        
+      <div class="column">
+        <div class="content">
+          <video id="ours" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_ours_2m.mp4" type="video/mp4">
+          </video>
+          3DGS+PointmapDiff
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column">
+        <div class="content">
+          <video id="original" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_3dgs_4m.mp4" type="video/mp4">
+          </video>
+          3DGS
+        </div>
+      </div>
+
+      <div class="column">
+        <div class="content">
+          <video id="3dgs" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_freevs_4m.mp4" type="video/mp4">
+          </video>
+          FreeVS
+        </div>
+      </div>
+        
+      <div class="column">
+        <div class="content">
+          <video id="ours" autoplay loop muted playsinline height="100%">
+            <source src="./static/videos/waymo_ours_4m.mp4" type="video/mp4">
+          </video>
+          3DGS+PointmapDiff
+        </div>
+      </div>
+    </div>
+  </div>
+  <br><br>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{nguyen2026pointmap,
+    title={Pointmap-Conditioned Diffusion for Consistent Novel View Synthesis},
+    author={Nguyen, Thang-Anh-Quan and Piasco, Nathan and Rold{\~a}o, Luis and Bennehar, Moussab and Tsishkou, Dzmitry and Caraffa, Laurent and Tarel, Jean-Philippe and Br{\'e}mond, Roland},
+    booktitle={Proceedings of the IEEE/CVF winter conference on applications of computer vision},
+    year={2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="content">
+        <p>
+          We thank <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> for the website template.
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
